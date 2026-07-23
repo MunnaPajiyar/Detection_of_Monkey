@@ -1,0 +1,17 @@
+[Unit]
+Description=AI Smart Monkey Detection - Raspberry Pi client
+After=network-online.target sound.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/Detection_of_Monkey/ai_pi
+ExecStart=/home/pi/Detection_of_Monkey/ai_pi/venv/bin/python main.py
+Restart=on-failure
+RestartSec=5
+StandardOutput=append:/home/pi/Detection_of_Monkey/ai_pi/monkey_detector.log
+StandardError=append:/home/pi/Detection_of_Monkey/ai_pi/monkey_detector.log
+
+[Install]
+WantedBy=multi-user.target
